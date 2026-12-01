@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "mycrew",
+    "title": "MyCrew",
+    "category": "UX / UI Design",
+    "year": "2025",
+    "tools": [
+      "Figma",
+      "UX Research",
+      "Prototypage"
+    ],
+    "summary": "Application mobile de rencontre sportive pensée pour trouver des partenaires près de chez soi."
+  },
+  {
+    "slug": "musee-beaux-arts-limoges",
+    "title": "Musée des Beaux-Arts de Limoges",
+    "category": "UX / UI Design",
+    "year": "2025",
+    "tools": [
+      "Figma",
+      "Bastien & Scapin",
+      "UI Design"
+    ],
+    "summary": "Audit ergonomique et refonte numérique des collections du musée."
+  },
+  {
+    "slug": "en-avant-les-avant-gardes",
+    "title": "En avant les avant-gardes",
+    "category": "Webdesign",
+    "year": "2025",
+    "tools": [
+      "Illustrator",
+      "WordPress",
+      "Webdesign"
+    ],
+    "summary": "Création graphique des cartes et intégration d’un jeu Memory sous WordPress."
+  },
+  {
+    "slug": "site-animal-crossing",
+    "title": "Site web Animal Crossing",
+    "category": "Webdesign",
+    "year": "2024",
+    "tools": [
+      "Figma",
+      "HTML / CSS",
+      "UI Design"
+    ],
+    "summary": "Interface ludique dédiée à l’univers Animal Crossing."
+  },
+  {
+    "slug": "olio-dolivia",
+    "title": "Olio D'olivia",
+    "category": "Design Graphique",
+    "year": "2024",
+    "tools": [
+      "Illustrator",
+      "InDesign",
+      "Photoshop"
+    ],
+    "summary": "Identité visuelle complète et packaging pour une huile d’olive artisanale."
+  },
+  {
+    "slug": "mieux-manger-moins-gaspiller",
+    "title": "Mieux manger, moins gaspiller",
+    "category": "Communication",
+    "year": "2024",
+    "tools": [
+      "InDesign",
+      "Photoshop",
+      "Trello"
+    ],
+    "summary": "Campagne de sensibilisation autour de l’alimentation responsable."
+  }
+]

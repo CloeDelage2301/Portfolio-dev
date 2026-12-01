@@ -1,0 +1,22 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import projects from "../../database/projects.json";
+---
+
+<Layout title="Mes Projets — Cloé Delage">
+  <h1 class="text-5xl font-black mb-8">Mes Projets</h1>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {projects.map((project) => (
+      <a
+        href={`/projets/${project.slug}`}
+        class="block bg-[#FFFFFF] border-2 border-[#050505] rounded-2xl p-6 shadow-[5px_5px_0px_#050505] hover:bg-[#C8C346] transition-colors"
+      >
+        <span class="px-3 py-0.5 rounded-full bg-[#F5A919] border border-[#050505] text-sm font-semibold">
+          {project.category}
+        </span>
+        <h2 class="text-3xl font-extrabold mt-3">{project.title}</h2>
+        <p class="mt-2">{project.summary}</p>
+      </a>
+    ))}
+  </div>
+</Layout>

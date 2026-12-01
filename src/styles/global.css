@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+:root {
+      --linen: #F4EDE8;
+      --cream: #FFFFFF;
+      --rose: #E983A8;
+      --deep-rose: #D66B92;
+      --pistachio: #C8C346;
+      --amber: #F5A919;
+      --ink: #050505;
+      --stone: #33302E;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--linen);
+      color: var(--ink);
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-display,
+    .font-editorial,
+    .font-calligraphy {
+      font-family: 'Darker Grotesque', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Papier crème chaud texturé (#F4EDE8) */
+    .atelier-paper-bg {
+      background-color: #F4EDE8;
+      background-image: radial-gradient(rgba(5, 5, 5, 0.055) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Canvas crayon STRICTEMENT EN ARRIÈRE-PLAN (z-index: 1) */
+    #bg-crayon-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Viewport principal grand format au-dessus du crayon (z-index: 10) */
+    .spatial-viewport {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 248px;
+      z-index: 10;
+      perspective: 1800px;
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    @media (max-width: 1023px) {
+      .spatial-viewport {
+        top: 68px;
+        left: 0;
+      }
+    }
+
+    /* Scènes spatiales grand format (100% opaques sur la scène active) */
+    .spatial-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 2.5vw;
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .spatial-scene.is-active-scene {
+      pointer-events: auto;
+    }
+
+    /* Conteneur grand format aéré de chaque planche */
+    .grand-board {
+      width: 100%;
+      max-width: 1440px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(5, 5, 5, 0.25) transparent;
+    }
+
+    @media (max-width: 1023px) {
+      .grand-board {
+        max-height: calc(100vh - 96px);
+      }
+    }
+
+    /* Pages secondaires (Mes Projets, Mon CV, Contact) */
+    .subpage-container {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 28px 2.5vw 56px;
+      display: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(5, 5, 5, 0.25) transparent;
+    }
+
+    .subpage-container.is-open-page {
+      display: block;
+      animation: pageRevealGrand 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageRevealGrand {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+      }
+    }
+
+    /* Chemise à rabats Rose Bonbon (#E983A8) */
+    .dusty-folder {
+      position: relative;
+      background: linear-gradient(155deg, #F098B8 0%, #E983A8 55%, #DF749B 100%);
+      border: 1.5px solid #050505;
+      border-radius: 20px;
+    }
+
+    .dusty-folder-tab {
+      position: absolute;
+      right: -20px;
+      top: 42%;
+      width: 20px;
+      height: 140px;
+      background: #C8C346;
+      border: 1.5px solid #050505;
+      border-left: none;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .folder-crease {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(5, 5, 5, 0.14), transparent);
+      pointer-events: none;
+    }
+
+    /* Dossier PC déplaçable par glisser-déposer */
+    .pc-draggable {
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      transition: filter 0.2s ease, border-color 0.2s ease;
+      will-change: transform;
+    }
+
+    .pc-draggable:hover {
+      filter: brightness(1.01);
+    }
+
+    /* Étiquette discrète au survol d'un document déplaçable */
+    .pc-draggable::after {
+      content: 'Glisser';
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F4EDE8;
+      color: #050505;
+      border: 1px solid #050505;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .pc-draggable:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pc-draggable.is-dragging {
+      cursor: grabbing !important;
+      box-shadow: 0 16px 32px -12px rgba(5, 5, 5, 0.22) !important;
+      transition: none !important;
+    }
+
+    .pc-draggable.is-dragging::after {
+      content: 'Déplacement...';
+      background: #F5A919;
+      opacity: 1;
+    }
+
+    /* Dossier à onglet éditorial net */
+    .atelier-os-folder {
+      position: relative;
+      border: 1.5px solid #050505;
+      border-radius: 0 14px 14px 14px;
+    }
+
+    .atelier-os-folder::before {
+      content: '';
+      position: absolute;
+      top: -11px;
+      left: -1.5px;
+      width: 44%;
+      height: 11px;
+      background: inherit;
+      border: 1.5px solid #050505;
+      border-bottom: none;
+      border-radius: 8px 10px 0 0;
+    }
+
+    /* Feuille de classeur blanc pur (#FFFFFF) */
+    .punched-sheet {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid #050505;
+      border-radius: 16px;
+    }
+
+    /* Tirage papier blanc mat (#FFFFFF) */
+    .polaroid-print {
+      position: relative;
+      background-color: #FFFFFF;
+      border: 1.5px solid #050505;
+      border-radius: 14px;
+    }
+
+    /* Navigation verticale éditoriale (>= 18px) */
+    .editorial-nav-link {
+      position: relative;
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 12px;
+      color: #050505;
+      border: 1.5px solid transparent;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .editorial-nav-link:hover {
+      background-color: rgba(233, 131, 168, 0.28);
+    }
+
+    .editorial-nav-link.active {
+      background-color: #E983A8;
+      color: #050505;
+      border-color: #050505;
+      font-weight: 600;
+    }
+
+    /* Rideau cinématique multi-couches */
+    #cinematic-page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .curtain-layer {
+      position: absolute;
+      inset: 0;
+      transform: translateY(105%);
+      transition: transform 0.62s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .curtain-layer.layer-1 {
+      background-color: #050505;
+      transition-delay: 0ms;
+    }
+
+    .curtain-layer.layer-2 {
+      background-color: #C8C346;
+      transition-delay: 65ms;
+    }
+
+    .curtain-layer.layer-3 {
+      background-color: #E983A8;
+      transition-delay: 125ms;
+    }
+
+    .curtain-layer.layer-4 {
+      background-color: #F4EDE8;
+      border-top: 2px solid #050505;
+      transition-delay: 185ms;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #cinematic-page-curtain.is-active {
+      pointer-events: auto;
+    }
+
+    #cinematic-page-curtain.is-active .curtain-layer {
+      transform: translateY(0%);
+    }
+
+    #cinematic-page-curtain.is-exiting .curtain-layer {
+      transform: translateY(-105%);
+    }
+
+    #cinematic-page-curtain.is-exiting .curtain-layer.layer-4 {
+      transition-delay: 0ms;
+    }
+
+    #cinematic-page-curtain.is-exiting .curtain-layer.layer-3 {
+      transition-delay: 60ms;
+    }
+
+    #cinematic-page-curtain.is-exiting .curtain-layer.layer-2 {
+      transition-delay: 120ms;
+    }
+
+    #cinematic-page-curtain.is-exiting .curtain-layer.layer-1 {
+      transition-delay: 180ms;
+    }
+
+    .curtain-title-box {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      transition: opacity 0.35s ease 0.3s, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    #cinematic-page-curtain.is-active .curtain-title-box {
+      opacity: 1;
+      transform: translateY(0px) scale(1);
+    }
+
+    @media print {
+      html, body {
+        overflow: visible !important;
+        height: auto !important;
+        background: #FFFFFF !important;
+      }
+      aside, header, #bg-crayon-canvas, #cinematic-page-curtain, .no-print {
+        display: none !important;
+      }
+      .spatial-viewport, .subpage-container {
+        position: static !important;
+        left: 0 !important;
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+    }

@@ -1,0 +1,1291 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Cloé Delage — Portfolio UX/UI Design, Graphisme &amp; Multimédia">
+<!-- 1. CANVAS CRAYON EN ARRIÈRE-PLAN (z-index: 1) -->
+  <canvas id="bg-crayon-canvas" aria-hidden="true"></canvas>
+
+  <!-- 2. RIDEAU CINÉMATIQUE ÉDITORIAL ENTRE LES PAGES -->
+  <div id="cinematic-page-curtain" aria-hidden="true">
+    <div class="curtain-layer layer-1"></div>
+    <div class="curtain-layer layer-2"></div>
+    <div class="curtain-layer layer-3"></div>
+    <div class="curtain-layer layer-4">
+      <div class="curtain-title-box">
+        <p id="curtain-heading" class="font-display font-black text-6xl sm:text-8xl text-[#050505] leading-none tracking-tight">
+          Mes Projets
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BARRE DE NAVIGATION VERTICALE FIXE À GAUCHE (DESKTOP) -->
+  <aside class="no-print hidden lg:flex fixed top-0 left-0 bottom-0 w-[248px] z-40 bg-[#F4EDE8]/95 backdrop-blur-md border-r-2 border-[#050505] px-5 py-7 flex-col justify-between overflow-y-auto">
+    <div class="space-y-7">
+      <button
+        type="button"
+        onclick="openPortfolioPage('accueil')"
+        class="text-left block w-full group cursor-pointer"
+      >
+        <span class="font-display font-black text-[42px] text-[#050505] leading-none tracking-tight group-hover:text-[#D66B92] transition-colors">
+          Cloé Delage
+        </span>
+      </button>
+
+      <nav aria-label="Navigation principale" class="space-y-1.5">
+        <button type="button" onclick="openPortfolioPage('accueil')" data-nav-page="accueil" class="editorial-nav-link active">
+          Accueil
+        </button>
+        <button type="button" onclick="openPortfolioPage('projets')" data-nav-page="projets" class="editorial-nav-link">
+          Mes Projets
+        </button>
+        <button type="button" onclick="openPortfolioPage('cv')" data-nav-page="cv" class="editorial-nav-link">
+          Mon CV
+        </button>
+        <button type="button" onclick="openPortfolioPage('contact')" data-nav-page="contact" class="editorial-nav-link">
+          Contact
+        </button>
+      </nav>
+
+      <!-- Sections de l'accueil -->
+      <div id="spatial-orbit-controls" class="pt-5 border-t border-[#050505]/20 space-y-1">
+        <button type="button" onclick="jumpToSpatialScene(0)" data-orbit-dot="0" class="orbit-dot w-full text-left px-3.5 py-1.5 rounded-lg text-[18px] bg-[#050505] text-[#FFFFFF] font-medium cursor-pointer transition-colors">
+          Présentation
+        </button>
+        <button type="button" onclick="jumpToSpatialScene(1)" data-orbit-dot="1" class="orbit-dot w-full text-left px-3.5 py-1.5 rounded-lg text-[18px] text-[#050505] hover:bg-[#E983A8]/30 font-medium cursor-pointer transition-colors">
+          Parcours
+        </button>
+        <button type="button" onclick="jumpToSpatialScene(2)" data-orbit-dot="2" class="orbit-dot w-full text-left px-3.5 py-1.5 rounded-lg text-[18px] text-[#050505] hover:bg-[#E983A8]/30 font-medium cursor-pointer transition-colors">
+          Domaines
+        </button>
+        <button type="button" onclick="jumpToSpatialScene(3)" data-orbit-dot="3" class="orbit-dot w-full text-left px-3.5 py-1.5 rounded-lg text-[18px] text-[#050505] hover:bg-[#E983A8]/30 font-medium cursor-pointer transition-colors">
+          Projets
+        </button>
+      </div>
+    </div>
+
+    <!-- Crayons de couleur & Gommage -->
+    <div class="pt-5 border-t border-[#050505]/20 space-y-4">
+      <div role="toolbar" aria-label="Crayons d'arrière-plan">
+        <span class="block text-[18px] text-[#050505] font-medium mb-2.5">
+          Crayon de fond
+        </span>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="setAtelierPencil('#E983A8', this)" class="pencil-swatch w-7 h-7 rounded-full bg-[#E983A8] border-2 border-[#050505] ring-2 ring-offset-2 ring-[#050505] cursor-pointer" title="Rose Bonbon"></button>
+          <button type="button" onclick="setAtelierPencil('#C8C346', this)" class="pencil-swatch w-7 h-7 rounded-full bg-[#C8C346] border-2 border-[#050505] cursor-pointer" title="Pistache Doré"></button>
+          <button type="button" onclick="setAtelierPencil('#F5A919', this)" class="pencil-swatch w-7 h-7 rounded-full bg-[#F5A919] border-2 border-[#050505] cursor-pointer" title="Jaune Ambre"></button>
+          <button type="button" onclick="setAtelierPencil('#050505', this)" class="pencil-swatch w-7 h-7 rounded-full bg-[#050505] border-2 border-[#050505] cursor-pointer" title="Noir Pur"></button>
+        </div>
+        <button
+          type="button"
+          onclick="eraseAtelierPencil()"
+          class="mt-3 w-full px-4 py-1.5 rounded-full bg-[#FFFFFF] border border-[#050505] text-[18px] text-[#050505] font-medium hover:bg-[#F5A919] transition-colors cursor-pointer"
+        >
+          Gommer le tracé
+        </button>
+      </div>
+
+      <button
+        type="button"
+        onclick="openAstroCodeModal()"
+        class="w-full px-4 py-1.5 rounded-full bg-[#F5A919] text-[#050505] border border-[#050505] font-sans font-semibold text-[18px] hover:bg-[#C8C346] transition-colors cursor-pointer"
+      >
+        &lt;/&gt; Fichiers Astro
+      </button>
+    </div>
+  </aside>
+
+  <!-- Barre mobile compacte uniquement sous 1024px -->
+  <header class="no-print lg:hidden fixed top-0 left-0 right-0 z-40 h-[68px] px-4 flex items-center justify-between bg-[#F4EDE8]/95 backdrop-blur-md border-b-2 border-[#050505]">
+    <button type="button" onclick="openPortfolioPage('accueil')" class="font-display font-black text-3xl text-[#050505]">
+      Cloé Delage
+    </button>
+    <nav class="flex items-center gap-1.5">
+      <button type="button" onclick="openPortfolioPage('accueil')" data-nav-page="accueil" class="editorial-nav-link !px-3 !py-1 active">Accueil</button>
+      <button type="button" onclick="openPortfolioPage('projets')" data-nav-page="projets" class="editorial-nav-link !px-3 !py-1">Projets</button>
+      <button type="button" onclick="openPortfolioPage('cv')" data-nav-page="cv" class="editorial-nav-link !px-3 !py-1">CV</button>
+      <button type="button" onclick="openPortfolioPage('contact')" data-nav-page="contact" class="editorial-nav-link !px-3 !py-1">Contact</button>
+    </nav>
+  </header>
+
+  <!-- 4. VIEWPORT SPATIAL 3D GRAND FORMAT + PAGES DISTINCTES -->
+  <main class="spatial-viewport">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1 : ACCUEIL (4 SCÈNES SPATIALES 3D GRAND FORMAT)               -->
+    <!-- =================================================================== -->
+    <div id="view-accueil" class="relative w-full h-full">
+
+      <!-- SCÈNE 0 : BUREAU & CHEMISE ROSE BONBON -->
+      <section class="spatial-scene is-active-scene" data-scene-idx="0">
+        <div class="grand-board px-2 sm:px-4">
+          <div class="dusty-folder px-6 sm:px-11 py-7 sm:py-9">
+            <div class="dusty-folder-tab hidden lg:block"></div>
+            <div class="folder-crease hidden lg:block"></div>
+
+            <!-- Bandeau indicatif bureau interactif -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-3 border-b border-[#050505]/20 relative z-20">
+              <div class="inline-flex items-center gap-2.5 bg-[#FFFFFF] border border-[#050505] px-4 py-1.5 rounded-full text-[18px] font-medium text-[#050505]">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
+                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                </svg>
+                <span>Documents interactifs : cliquez et glissez librement les dossiers sur le bureau</span>
+              </div>
+
+              <button
+                type="button"
+                onclick="resetAtelierLayout()"
+                class="px-4 py-1.5 rounded-full bg-[#F4EDE8] border border-[#050505] text-[18px] text-[#050505] font-medium hover:bg-[#F5A919] transition-colors cursor-pointer"
+              >
+                Ranger le bureau
+              </button>
+            </div>
+
+            <!-- Dossiers déplaçables comme sur un PC -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-7 pt-2 relative z-20">
+              <div
+                data-draggable
+                onclick="if(!this.dataset.justDragged) openPortfolioPage('projets')"
+                style="transform: rotate(-0.8deg);"
+                class="pc-draggable atelier-os-folder bg-[#FFFFFF] p-4"
+              >
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-[#050505] leading-none">Mes Projets</p>
+                <p class="text-[18px] text-[#33302E] mt-1">6 créations MMI</p>
+              </div>
+
+              <div
+                data-draggable
+                onclick="if(!this.dataset.justDragged) openPortfolioPage('cv')"
+                style="transform: rotate(0.7deg);"
+                class="pc-draggable atelier-os-folder bg-[#C8C346] p-4"
+              >
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-[#050505] leading-none">Mon CV</p>
+                <p class="text-[18px] text-[#050505] mt-1">Format PDF</p>
+              </div>
+
+              <div
+                data-draggable
+                onclick="if(!this.dataset.justDragged) jumpToSpatialScene(2)"
+                style="transform: rotate(-0.5deg);"
+                class="pc-draggable atelier-os-folder bg-[#F5A919] p-4"
+              >
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-[#050505] leading-none">Domaines</p>
+                <p class="text-[18px] text-[#050505] mt-1">Compétences &amp; Logiciels</p>
+              </div>
+
+              <div
+                data-draggable
+                onclick="if(!this.dataset.justDragged) openPortfolioPage('contact')"
+                style="transform: rotate(0.8deg);"
+                class="pc-draggable atelier-os-folder bg-[#F4EDE8] p-4"
+              >
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-[#050505] leading-none">Contact</p>
+                <p class="text-[18px] text-[#33302E] mt-1">Limoges · Bergerac</p>
+              </div>
+            </div>
+
+            <!-- Fiche centrale -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center relative z-10">
+              <article data-draggable style="transform: rotate(0.3deg);" class="pc-draggable lg:col-span-8 punched-sheet px-7 sm:px-11 py-8 sm:py-9">
+                <div class="border-b border-[#050505]/15 pb-4 mb-5">
+                  <h1 class="font-display font-black text-5xl sm:text-7xl text-[#050505] leading-none">
+                    Cloé Delage
+                  </h1>
+                </div>
+
+                <div class="space-y-4">
+                  <p class="text-[19px] text-[#050505] leading-relaxed">
+                    Étudiante en <strong>BUT Métiers du Multimédia et de l'Internet</strong> à l'IUT du Limousin, passionnée par l'<strong>UX/UI Design</strong>, le <strong>design graphique</strong> et la communication visuelle.
+                  </p>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#050505]/15">
+                    <div>
+                      <span class="block text-[18px] text-[#33302E]">Formation actuelle</span>
+                      <p class="text-[18px] font-semibold text-[#050505]">BUT MMI — IUT du Limousin</p>
+                    </div>
+                    <div>
+                      <span class="block text-[18px] text-[#33302E]">Localisation</span>
+                      <p class="text-[18px] font-semibold text-[#050505]">Limoges (87) · Bergerac (24)</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-7 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onclick="openPortfolioPage('projets')"
+                    class="px-6 py-2.5 bg-[#050505] text-[#FFFFFF] border border-[#050505] rounded-full text-[18px] font-medium hover:bg-[#F5A919] hover:text-[#050505] transition-colors cursor-pointer"
+                  >
+                    Voir mes projets
+                  </button>
+                  <button
+                    type="button"
+                    onclick="openPortfolioPage('cv')"
+                    class="px-5 py-2.5 bg-[#F4EDE8] text-[#050505] border border-[#050505] rounded-full text-[18px] font-medium hover:bg-[#C8C346] transition-colors cursor-pointer"
+                  >
+                    Consulter Mon CV (PDF)
+                  </button>
+                </div>
+              </article>
+
+              <!-- Note manuscrite & carte disponibilité -->
+              <div class="lg:col-span-4 space-y-5">
+                <div data-draggable style="transform: rotate(-1.2deg);" class="pc-draggable relative bg-[#C8C346] border border-[#050505] p-6 rounded-2xl text-[#050505]">
+                  <p class="font-hand text-3xl leading-snug font-bold">
+                    Bienvenue dans mon atelier créatif.
+                  </p>
+                  <p class="text-[18px] text-[#050505] mt-2 leading-relaxed">
+                    Attrapez et déplacez chaque feuille ou dossier sur l'écran comme sur votre bureau.
+                  </p>
+                </div>
+
+                <div data-draggable style="transform: rotate(0.9deg);" class="pc-draggable polaroid-print p-5">
+                  <p class="font-display font-extrabold text-2xl sm:text-3xl text-[#050505] leading-none">
+                    Disponible pour stage &amp; projets
+                  </p>
+                  <p class="text-[18px] text-[#33302E] mt-2">
+                    cloedelage12@gmail.com
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 1 : À PROPOS DE MOI & MON PARCOURS -->
+      <section class="spatial-scene" data-scene-idx="1">
+        <div class="grand-board">
+          <div class="bg-[#C8C346] border border-[#050505] rounded-2xl px-6 sm:px-11 py-8 sm:py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <article data-draggable style="transform: rotate(-0.4deg);" class="pc-draggable lg:col-span-6 punched-sheet px-7 sm:px-10 py-8">
+                <h2 class="font-display font-black text-4xl sm:text-5xl text-[#050505] mb-4 leading-[0.98]">
+                  Du dessin papier aux interfaces numériques
+                </h2>
+                <p class="text-[19px] text-[#050505] leading-relaxed mb-6">
+                  Actuellement en <strong>BUT Métiers du Multimédia et de l'Internet</strong> à l'IUT du Limousin, j'aime concevoir des identités visuelles et des interfaces claires, esthétiques et pensées pour l'utilisateur.
+                </p>
+
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="px-4 py-1.5 bg-[#E983A8] border border-[#050505] rounded-full text-[18px] text-[#050505] font-medium">Créativité</span>
+                  <span class="px-4 py-1.5 bg-[#F5A919] border border-[#050505] rounded-full text-[18px] text-[#050505] font-medium">Ergonomie UX</span>
+                  <span class="px-4 py-1.5 bg-[#F4EDE8] border border-[#050505] rounded-full text-[18px] text-[#050505] font-medium">Sens du détail</span>
+                </div>
+              </article>
+
+              <div class="lg:col-span-6 space-y-5">
+                <div data-draggable style="transform: rotate(0.6deg);" class="pc-draggable polaroid-print p-6 sm:p-7">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <span class="text-[18px] text-[#33302E] font-medium">2024 — 2027</span>
+                    <span class="px-3.5 py-0.5 rounded-full bg-[#F5A919] border border-[#050505] text-[18px] text-[#050505] font-medium">En cours</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-[#050505] leading-none">
+                    BUT Métiers du Multimédia et de l'Internet
+                  </h3>
+                  <p class="text-[18px] text-[#D66B92] font-semibold mt-1">IUT du Limousin — Limoges</p>
+                  <p class="text-[18px] text-[#33302E] mt-2 leading-relaxed">
+                    UX/UI Design, création graphique, communication digitale et audiovisuel.
+                  </p>
+                </div>
+
+                <div data-draggable style="transform: rotate(-0.5deg);" class="pc-draggable polaroid-print p-6 sm:p-7">
+                  <span class="text-[18px] text-[#33302E] font-medium">2021 — 2024</span>
+                  <h3 class="font-display font-extrabold text-3xl text-[#050505] leading-none mt-1">
+                    Baccalauréat Général
+                  </h3>
+                  <p class="text-[18px] text-[#D66B92] font-semibold mt-1">Lycée Maine de Biran — Bergerac</p>
+                  <p class="text-[18px] text-[#33302E] mt-2 leading-relaxed">
+                    Spécialités Sciences de l'Ingénieur &amp; Mathématiques.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 2 : MES DOMAINES & LOGICIELS -->
+      <section class="spatial-scene" data-scene-idx="2">
+        <div class="grand-board">
+          <div class="punched-sheet px-6 sm:px-11 py-8 sm:py-10">
+            <div class="mb-7">
+              <h2 class="font-display font-black text-4xl sm:text-6xl text-[#050505] leading-none">
+                Mes Domaines &amp; Logiciels
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              <div data-draggable class="pc-draggable relative bg-[#F4EDE8] border border-[#050505] rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-extrabold text-3xl text-[#050505] leading-none mb-2">UX / UI Design</h3>
+                  <p class="text-[18px] text-[#33302E] leading-relaxed">Wireframes, parcours utilisateurs et maquettes interactives.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[#050505]/20 flex flex-wrap gap-2">
+                  <span class="px-3 py-0.5 rounded-full bg-[#E983A8] border border-[#050505] text-[18px] font-semibold text-[#050505]">Figma</span>
+                </div>
+              </div>
+
+              <div data-draggable class="pc-draggable relative bg-[#F4EDE8] border border-[#050505] rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-extrabold text-3xl text-[#050505] leading-none mb-2">Design Graphique</h3>
+                  <p class="text-[18px] text-[#33302E] leading-relaxed">Identités visuelles, illustrations vectorielles et supports imprimés.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[#050505]/20 flex flex-wrap gap-2">
+                  <span class="px-3 py-0.5 rounded-full bg-[#C8C346] border border-[#050505] text-[18px] font-semibold text-[#050505]">Illustrator</span>
+                  <span class="px-3 py-0.5 rounded-full bg-[#C8C346] border border-[#050505] text-[18px] font-semibold text-[#050505]">Photoshop</span>
+                  <span class="px-3 py-0.5 rounded-full bg-[#C8C346] border border-[#050505] text-[18px] font-semibold text-[#050505]">InDesign</span>
+                </div>
+              </div>
+
+              <div data-draggable class="pc-draggable relative bg-[#F4EDE8] border border-[#050505] rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-extrabold text-3xl text-[#050505] leading-none mb-2">Audiovisuel</h3>
+                  <p class="text-[18px] text-[#33302E] leading-relaxed">Motion design, habillage graphique et montage vidéo.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[#050505]/20 flex flex-wrap gap-2">
+                  <span class="px-3 py-0.5 rounded-full bg-[#F5A919] border border-[#050505] text-[18px] font-semibold text-[#050505]">After Effects</span>
+                  <span class="px-3 py-0.5 rounded-full bg-[#F5A919] border border-[#050505] text-[18px] font-semibold text-[#050505]">Premiere Pro</span>
+                </div>
+              </div>
+
+              <div data-draggable class="pc-draggable relative bg-[#F4EDE8] border border-[#050505] rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-extrabold text-3xl text-[#050505] leading-none mb-2">Communication</h3>
+                  <p class="text-[18px] text-[#33302E] leading-relaxed">Stratégie éditoriale, réseaux sociaux et médiation culturelle.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[#050505]/20 flex flex-wrap gap-2">
+                  <span class="px-3 py-0.5 rounded-full bg-[#FFFFFF] border border-[#050505] text-[18px] font-semibold text-[#050505]">Stratégie digitale</span>
+                </div>
+              </div>
+
+              <div data-draggable class="pc-draggable relative bg-[#F4EDE8] border border-[#050505] rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-extrabold text-3xl text-[#050505] leading-none mb-2">Gestion de Projet</h3>
+                  <p class="text-[18px] text-[#33302E] leading-relaxed">Planification, coordination d'équipe et suivi des livrables.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[#050505]/20 flex flex-wrap gap-2">
+                  <span class="px-3 py-0.5 rounded-full bg-[#C8C346] border border-[#050505] text-[18px] font-semibold text-[#050505]">Trello</span>
+                  <span class="px-3 py-0.5 rounded-full bg-[#C8C346] border border-[#050505] text-[18px] font-semibold text-[#050505]">Monday</span>
+                </div>
+              </div>
+
+              <div data-draggable class="pc-draggable relative bg-[#F4EDE8] border border-[#050505] rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-extrabold text-3xl text-[#050505] leading-none mb-2">Intégration Web</h3>
+                  <p class="text-[18px] text-[#33302E] leading-relaxed">Création de sites vitrines et portfolios responsives.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[#050505]/20 flex flex-wrap gap-2">
+                  <span class="px-3 py-0.5 rounded-full bg-[#F5A919] border border-[#050505] text-[18px] font-semibold text-[#050505]">WordPress</span>
+                  <span class="px-3 py-0.5 rounded-full bg-[#F5A919] border border-[#050505] text-[18px] font-semibold text-[#050505]">Astro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 3 : APERÇU DE MES PROJETS -->
+      <section class="spatial-scene" data-scene-idx="3">
+        <div class="grand-board">
+          <div class="bg-[#E983A8] border border-[#050505] rounded-2xl px-6 sm:px-11 py-8 sm:py-10">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
+              <div class="bg-[#FFFFFF] border border-[#050505] px-6 py-4 rounded-2xl">
+                <h2 class="font-display font-black text-4xl sm:text-5xl text-[#050505] leading-none">
+                  Aperçu de Mes Projets
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onclick="openPortfolioPage('projets')"
+                class="px-7 py-3.5 bg-[#050505] text-[#FFFFFF] border border-[#050505] rounded-full font-semibold text-[18px] hover:bg-[#F5A919] hover:text-[#050505] transition-colors cursor-pointer"
+              >
+                Voir tous Mes Projets (6)
+              </button>
+            </div>
+
+            <div id="spatial-featured-projects" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2 : MES PROJETS (PAGE DÉDIÉE COMPLÈTE)                         -->
+    <!-- =================================================================== -->
+    <div id="view-projets" class="subpage-container">
+      <div class="w-full max-w-[1440px] mx-auto bg-[#E983A8] border border-[#050505] rounded-2xl px-6 sm:px-11 py-8 sm:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-8">
+          <div class="lg:col-span-5 bg-[#FFFFFF] border border-[#050505] px-7 py-6 rounded-2xl">
+            <h1 class="font-display font-black text-4xl sm:text-6xl text-[#050505] leading-none">
+              Mes Projets
+            </h1>
+            <p class="text-[18px] text-[#33302E] mt-2 leading-relaxed">
+              Cliquez sur un projet pour découvrir sa démarche ou glissez les fiches.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-wrap lg:justify-end gap-2.5">
+            <button type="button" onclick="renderProjectsCatalog('all')" data-filter-cat="all" class="filter-chip px-4 py-2 rounded-full text-[18px] bg-[#050505] text-[#FFFFFF] border border-[#050505] font-medium cursor-pointer">
+              Tous (6)
+            </button>
+            <button type="button" onclick="renderProjectsCatalog('UX / UI Design')" data-filter-cat="UX / UI Design" class="filter-chip px-4 py-2 rounded-full text-[18px] bg-[#FFFFFF] text-[#050505] border border-[#050505] font-medium cursor-pointer">
+              UX / UI
+            </button>
+            <button type="button" onclick="renderProjectsCatalog('Webdesign')" data-filter-cat="Webdesign" class="filter-chip px-4 py-2 rounded-full text-[18px] bg-[#FFFFFF] text-[#050505] border border-[#050505] font-medium cursor-pointer">
+              Webdesign
+            </button>
+            <button type="button" onclick="renderProjectsCatalog('Design Graphique')" data-filter-cat="Design Graphique" class="filter-chip px-4 py-2 rounded-full text-[18px] bg-[#FFFFFF] text-[#050505] border border-[#050505] font-medium cursor-pointer">
+              Graphisme
+            </button>
+            <button type="button" onclick="renderProjectsCatalog('Communication')" data-filter-cat="Communication" class="filter-chip px-4 py-2 rounded-full text-[18px] bg-[#FFFFFF] text-[#050505] border border-[#050505] font-medium cursor-pointer">
+              Communication
+            </button>
+          </div>
+        </div>
+
+        <div id="catalog-projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7"></div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3 : MON CV (LECTEUR PDF INTÉGRÉ + TÉLÉCHARGEMENT PDF)          -->
+    <!-- =================================================================== -->
+    <div id="view-cv" class="subpage-container">
+      <div class="w-full max-w-[1440px] mx-auto bg-[#C8C346] border border-[#050505] rounded-2xl px-6 sm:px-11 py-8 sm:py-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="bg-[#FFFFFF] border border-[#050505] px-6 py-4 rounded-2xl">
+            <h1 class="font-display font-black text-4xl sm:text-5xl text-[#050505] leading-none">
+              Mon CV (PDF)
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="/CV-Cloe-Delage.pdf"
+              download="CV-Cloe-Delage.pdf"
+              class="px-6 py-3 bg-[#050505] text-[#FFFFFF] border border-[#050505] rounded-full text-[18px] font-semibold hover:bg-[#E983A8] hover:text-[#050505] transition-colors"
+            >
+              Télécharger le CV (PDF)
+            </a>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="px-5 py-3 bg-[#FFFFFF] text-[#050505] border border-[#050505] rounded-full text-[18px] font-medium hover:bg-[#F5A919] transition-colors cursor-pointer"
+            >
+              Imprimer
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#FFFFFF] border border-[#050505] rounded-2xl overflow-hidden">
+          <object
+            data="/CV-Cloe-Delage.pdf"
+            type="application/pdf"
+            class="w-full h-[76vh] min-h-[640px] block"
+          >
+            <div class="p-8 sm:p-10 space-y-6 text-[#050505]">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#050505]/20 pb-5">
+                <div>
+                  <h2 class="font-display font-black text-4xl sm:text-5xl leading-none">Cloé Delage</h2>
+                  <p class="text-[19px] text-[#D66B92] font-semibold mt-1">UX/UI Design · Design Graphique · BUT MMI</p>
+                </div>
+                <div class="text-[18px] text-right">
+                  <p class="font-semibold">cloedelage12@gmail.com</p>
+                  <p>07 66 87 09 51 · Limoges (87) · Bergerac (24)</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-[18px]">
+                <div class="bg-[#F4EDE8] p-5 rounded-xl border border-[#050505]">
+                  <h3 class="font-display font-extrabold text-3xl mb-2">Formation</h3>
+                  <p class="font-semibold">BUT Métiers du Multimédia et de l'Internet (2024 – 2027)</p>
+                  <p class="text-[#33302E] mb-3">IUT du Limousin — Limoges</p>
+                  <p class="font-semibold">Baccalauréat Général (2021 – 2024)</p>
+                  <p class="text-[#33302E]">Lycée Maine de Biran — Bergerac (SI &amp; Mathématiques)</p>
+                </div>
+
+                <div class="bg-[#F4EDE8] p-5 rounded-xl border border-[#050505]">
+                  <h3 class="font-display font-extrabold text-3xl mb-2">Domaines &amp; Logiciels</h3>
+                  <p class="mb-2"><strong>UX/UI &amp; Web :</strong> Figma, WordPress, Astro, HTML/CSS</p>
+                  <p class="mb-2"><strong>Graphisme :</strong> Illustrator, Photoshop, InDesign</p>
+                  <p><strong>Vidéo &amp; Gestion :</strong> After Effects, Premiere Pro, Trello, Monday</p>
+                </div>
+              </div>
+
+              <p class="text-[18px] text-[#33302E]">
+                Place ton fichier <strong>CV-Cloe-Delage.pdf</strong> dans le dossier <code class="font-mono bg-[#F4EDE8] px-2 py-0.5 rounded border border-[#050505]">public/</code> de ton projet Astro pour l'afficher directement ici en PDF.
+              </p>
+            </div>
+          </object>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4 : CONTACT                                                    -->
+    <!-- =================================================================== -->
+    <div id="view-contact" class="subpage-container">
+      <div class="w-full max-w-[1440px] mx-auto bg-[#F5A919] border border-[#050505] rounded-2xl px-6 sm:px-11 py-8 sm:py-11">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div data-draggable style="transform: rotate(-0.6deg);" class="pc-draggable lg:col-span-5 polaroid-print p-6 sm:p-8 relative">
+            <h1 class="font-display font-black text-4xl sm:text-6xl text-[#050505] leading-none mb-3">
+              Échangeons ensemble
+            </h1>
+            <p class="text-[18px] text-[#33302E] leading-relaxed mb-6">
+              Pour un stage, une alternance ou un projet créatif, cliquez pour copier mes coordonnées ou envoyez-moi un message.
+            </p>
+
+            <div class="space-y-2.5 border-t border-[#050505]/15 pt-4">
+              <button
+                type="button"
+                onclick="copyContactValue('cloedelage12@gmail.com', 'Adresse e-mail copiée')"
+                class="block text-[20px] text-[#D66B92] font-semibold hover:underline cursor-pointer text-left"
+              >
+                cloedelage12@gmail.com
+              </button>
+              <button
+                type="button"
+                onclick="copyContactValue('07 66 87 09 51', 'Numéro de téléphone copié')"
+                class="block text-[20px] text-[#050505] font-semibold hover:underline cursor-pointer text-left"
+              >
+                07 66 87 09 51
+              </button>
+              <p class="text-[18px] text-[#33302E] pt-1">Limoges (87) · Bergerac (24)</p>
+              <p id="copy-toast" class="text-[18px] text-[#050505] font-semibold min-h-[28px]"></p>
+            </div>
+          </div>
+
+          <form
+            onsubmit="handleAtelierContactSubmit(event)"
+            novalidate
+            class="lg:col-span-7 punched-sheet px-7 sm:px-10 py-8 space-y-5"
+          >
+            <div>
+              <label for="field-name" class="block text-[18px] text-[#050505] font-medium mb-1">
+                Votre nom *
+              </label>
+              <input
+                id="field-name"
+                type="text"
+                placeholder="Ex : Camille Martin"
+                class="w-full bg-transparent border-b-2 border-[#050505]/30 py-1.5 text-[19px] text-[#050505] focus:outline-none focus:border-[#E983A8]"
+              />
+            </div>
+
+            <div>
+              <label for="field-email" class="block text-[18px] text-[#050505] font-medium mb-1">
+                Votre adresse e-mail *
+              </label>
+              <input
+                id="field-email"
+                type="email"
+                placeholder="camille@exemple.fr"
+                class="w-full bg-transparent border-b-2 border-[#050505]/30 py-1.5 text-[19px] text-[#050505] focus:outline-none focus:border-[#E983A8]"
+              />
+            </div>
+
+            <div>
+              <label for="field-msg" class="block text-[18px] text-[#050505] font-medium mb-1">
+                Votre message *
+              </label>
+              <textarea
+                id="field-msg"
+                rows="3"
+                placeholder="Décrivez votre projet ou votre demande..."
+                class="w-full bg-transparent border-b-2 border-[#050505]/30 py-1.5 text-[19px] text-[#050505] focus:outline-none focus:border-[#E983A8] resize-none"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <span id="form-feedback" class="text-[18px] font-semibold"></span>
+              <button
+                type="submit"
+                class="px-7 py-3 bg-[#050505] text-[#FFFFFF] border border-[#050505] rounded-full text-[18px] font-semibold hover:bg-[#E983A8] hover:text-[#050505] transition-colors cursor-pointer"
+              >
+                Envoyer
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 5. MODALE FICHE PROJET DÉTAILLÉE -->
+  <div id="project-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#050505]/55 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="punched-sheet max-w-3xl w-full px-7 py-7 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-[#050505]/15 pb-4 mb-5">
+        <div>
+          <span id="modal-proj-cat" class="inline-block px-3 py-0.5 rounded-full bg-[#F5A919] border border-[#050505] text-[18px] text-[#050505] font-semibold"></span>
+          <h3 id="modal-proj-title" class="font-display font-black text-3xl sm:text-5xl text-[#050505] leading-none mt-2"></h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" class="px-4 py-1.5 bg-[#F4EDE8] border border-[#050505] rounded-full text-[18px] font-medium cursor-pointer hover:bg-[#E983A8] shrink-0">
+          Fermer
+        </button>
+      </div>
+
+      <img id="modal-proj-img" src="" alt="" class="w-full h-64 object-cover rounded-xl mb-5 border border-[#050505]" />
+
+      <p id="modal-proj-summary" class="text-[19px] text-[#050505] leading-relaxed mb-4"></p>
+
+      <div class="bg-[#F4EDE8] p-5 border border-[#050505] rounded-xl mb-5">
+        <span class="block text-[18px] text-[#050505] font-bold">
+          Démarche &amp; Réalisation
+        </span>
+        <p id="modal-proj-details" class="text-[18px] text-[#33302E] mt-1 leading-relaxed"></p>
+      </div>
+
+      <div id="modal-proj-tools" class="flex flex-wrap gap-2"></div>
+    </div>
+  </div>
+
+  <!-- 6. MODALE INSPECTEUR DES FICHIERS ASTRO -->
+  <div id="astro-code-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#050505]/60 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="bg-[#F4EDE8] border-2 border-[#050505] rounded-2xl max-w-5xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-[#E983A8] flex items-center justify-between border-b-2 border-[#050505]">
+        <div>
+          <h3 class="font-display font-black text-3xl sm:text-4xl text-[#050505] leading-none">
+            Fichiers · <span class="font-mono text-[18px] font-normal">iut-portfolio-astro-main</span>
+          </h3>
+        </div>
+        <button type="button" onclick="closeAstroCodeModal()" class="px-4 py-1.5 bg-[#FFFFFF] border border-[#050505] rounded-full text-[18px] font-medium cursor-pointer hover:bg-[#F5A919]">
+          Fermer
+        </button>
+      </div>
+
+      <div id="astro-file-tabs" class="px-5 py-3 bg-[#C8C346] border-b-2 border-[#050505] flex flex-wrap gap-2"></div>
+
+      <div class="p-5 overflow-y-auto flex-1 bg-[#050505] text-[#F4EDE8]">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <span id="astro-active-path" class="font-mono text-[18px] text-[#F5A919]"></span>
+          <button type="button" onclick="copySelectedAstroFile()" class="px-4 py-1.5 bg-[#E983A8] text-[#050505] font-semibold rounded-lg text-[18px] cursor-pointer hover:bg-[#C8C346]">
+            Copier ce fichier
+          </button>
+        </div>
+        <pre id="astro-active-code" class="font-mono text-[16px] leading-relaxed whitespace-pre overflow-x-auto"></pre>
+        <p id="astro-copy-feedback" class="text-[18px] text-[#C8C346] mt-3 min-h-[26px]"></p>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    const CLOE_PROJECTS = [
+      {
+        slug: 'mycrew',
+        title: 'MyCrew',
+        category: 'UX / UI Design',
+        accent: '#E983A8',
+        rot: '-1deg',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=85',
+        summary: 'Application mobile de rencontre sportive pensée pour trouver des partenaires de sport près de chez soi.',
+        details: 'Recherche utilisateur, personas, parcours d’inscription simplifié, wireframes et prototypage interactif haute fidélité sous Figma.',
+        tools: ['Figma', 'UX Research', 'Prototypage'],
+      },
+      {
+        slug: 'musee-beaux-arts-limoges',
+        title: 'Musée des Beaux-Arts de Limoges',
+        category: 'UX / UI Design',
+        accent: '#C8C346',
+        rot: '0.8deg',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=900&q=85',
+        summary: 'Audit ergonomique et refonte numérique de la valorisation des collections du musée.',
+        details: 'Application des critères ergonomiques de Bastien & Scapin, restructuration de l’arborescence et maquettes accessibles.',
+        tools: ['Figma', 'Bastien & Scapin', 'UI Design'],
+      },
+      {
+        slug: 'en-avant-les-avant-gardes',
+        title: 'En avant les avant-gardes',
+        category: 'Webdesign',
+        accent: '#F5A919',
+        rot: '-0.7deg',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=85',
+        summary: 'Création graphique des cartes illustrées et intégration d’un jeu Memory autour des mouvements artistiques.',
+        details: 'Conception des illustrations vectorielles sous Illustrator, direction artistique éditoriale et intégration interactive sous WordPress.',
+        tools: ['Illustrator', 'WordPress', 'Webdesign'],
+      },
+      {
+        slug: 'site-animal-crossing',
+        title: 'Site web Animal Crossing',
+        category: 'Webdesign',
+        accent: '#E983A8',
+        rot: '0.9deg',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=900&q=85',
+        summary: 'Interface ludique et colorée dédiée à l’univers Animal Crossing avec fiches personnages interactives.',
+        details: 'Création des composants graphiques, système de navigation thématique et intégration HTML/CSS responsive.',
+        tools: ['Figma', 'HTML / CSS', 'UI Design'],
+      },
+      {
+        slug: 'olio-dolivia',
+        title: "Olio D'olivia",
+        category: 'Design Graphique',
+        accent: '#C8C346',
+        rot: '-0.9deg',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=85',
+        summary: 'Identité visuelle complète et création d’étiquettes packaging pour une huile d’olive artisanale.',
+        details: 'Logotype, palette méditerranéenne, illustrations botaniques et déclinaison sur bouteilles et coffrets.',
+        tools: ['Illustrator', 'InDesign', 'Photoshop'],
+      },
+      {
+        slug: 'mieux-manger-moins-gaspiller',
+        title: 'Mieux manger, moins gaspiller',
+        category: 'Communication',
+        accent: '#F5A919',
+        rot: '0.7deg',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85',
+        summary: 'Campagne de sensibilisation étudiante autour de l’alimentation responsable et anti-gaspillage.',
+        details: 'Stratégie éditoriale, affiches print, visuels réseaux sociaux et coordination d’équipe sous Trello.',
+        tools: ['InDesign', 'Photoshop', 'Trello'],
+      },
+    ];
+
+    const ASTRO_PROJECT_FILES = {
+      'src/database/projects.json': JSON.stringify(CLOE_PROJECTS, null, 2),
+      'src/styles/global.css': `@import "tailwindcss";\n:root { --linen: #F4EDE8; --cream: #FFFFFF; --rose: #E983A8; --pistachio: #C8C346; --amber: #F5A919; --ink: #050505; }\nbody { background: var(--linen); color: var(--ink); font-family: 'Outfit', sans-serif; font-size: 18px; }\nh1, h2, h3, h4 { font-family: 'Darker Grotesque', sans-serif; }`,
+      'src/layouts/Layout.astro': `---\nconst { title } = Astro.props;\nimport '../styles/global.css';\n---\n<!doctype html><html lang="fr"><head><meta charset="UTF-8" /><title>{title}</title></head><body><slot /></body></html>`,
+      'src/pages/index.astro': `---\nimport Layout from '../layouts/Layout.astro';\nimport projects from '../database/projects.json';\n---\n<Layout title="Cloé Delage — Portfolio"><h1>Cloé Delage</h1></Layout>`,
+      'src/pages/projets/index.astro': `---\nimport Layout from '../../layouts/Layout.astro';\nimport projects from '../../database/projects.json';\n---\n<Layout title="Mes Projets"><h1>Mes Projets ({projects.length})</h1></Layout>`,
+      'src/pages/projets/[slug].astro': `---\nimport Layout from '../../layouts/Layout.astro';\nimport projects from '../../database/projects.json';\nexport function getStaticPaths() { return projects.map((project) => ({ params: { slug: project.slug }, props: { project } })); }\nconst { project } = Astro.props;\n---\n<Layout title={project.title}><h1>{project.title}</h1></Layout>`,
+    };
+
+    let currentActivePage = 'accueil';
+    let targetSpatialIndex = 0;
+    let currentSpatialPos = 0;
+    let wheelAccumulator = 0;
+    let lastWheelStepTime = 0;
+    const TOTAL_SCENES = 4;
+
+    function updateOrbitDots(activeIdx) {
+      document.querySelectorAll('.orbit-dot').forEach((dot) => {
+        const idx = Number(dot.dataset.orbitDot);
+        if (idx === activeIdx) {
+          dot.classList.remove('text-[#050505]', 'hover:bg-[#E983A8]/30');
+          dot.classList.add('bg-[#050505]', 'text-[#FFFFFF]');
+        } else {
+          dot.classList.remove('bg-[#050505]', 'text-[#FFFFFF]');
+          dot.classList.add('text-[#050505]', 'hover:bg-[#E983A8]/30');
+        }
+      });
+    }
+
+    function jumpToSpatialScene(index) {
+      targetSpatialIndex = Math.max(0, Math.min(TOTAL_SCENES - 1, index));
+      updateOrbitDots(targetSpatialIndex);
+    }
+
+    function stepSpatialScene(delta) {
+      jumpToSpatialScene(targetSpatialIndex + delta);
+    }
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (currentActivePage !== 'accueil') return;
+        const modalOpen =
+          !document.getElementById('project-detail-modal').classList.contains('hidden') ||
+          !document.getElementById('astro-code-modal').classList.contains('hidden');
+        if (modalOpen) return;
+
+        const board = e.target.closest('.grand-board');
+        if (board && board.scrollHeight > board.clientHeight + 4) {
+          const atTop = board.scrollTop <= 1 && e.deltaY < 0;
+          const atBottom = board.scrollTop + board.clientHeight >= board.scrollHeight - 2 && e.deltaY > 0;
+          if (!atTop && !atBottom) return;
+        }
+
+        const now = Date.now();
+        if (now - lastWheelStepTime < 520) return;
+
+        wheelAccumulator += e.deltaY;
+        if (Math.abs(wheelAccumulator) >= 65) {
+          const dir = wheelAccumulator > 0 ? 1 : -1;
+          wheelAccumulator = 0;
+          lastWheelStepTime = now;
+          stepSpatialScene(dir);
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeAstroCodeModal();
+        return;
+      }
+      if (currentActivePage !== 'accueil') return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        stepSpatialScene(1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        stepSpatialScene(-1);
+      }
+    });
+
+    function runSpatialRenderLoop() {
+      currentSpatialPos += (targetSpatialIndex - currentSpatialPos) * 0.12;
+      if (Math.abs(targetSpatialIndex - currentSpatialPos) < 0.001) {
+        currentSpatialPos = targetSpatialIndex;
+      }
+
+      const scenes = document.querySelectorAll('#view-accueil .spatial-scene');
+      scenes.forEach((scene, idx) => {
+        const diff = idx - currentSpatialPos;
+        const absDiff = Math.abs(diff);
+
+        if (absDiff > 1.35) {
+          scene.style.opacity = '0';
+          scene.classList.remove('is-active-scene');
+          return;
+        }
+
+        const opacity = absDiff < 0.04 ? 1 : Math.max(0, 1 - absDiff * 1.15);
+        const translateZ = -absDiff * 240;
+        const translateY = diff * 55;
+        const rotateX = -diff * 7;
+        const scale = 1 - absDiff * 0.05;
+
+        scene.style.opacity = opacity.toFixed(3);
+        scene.style.transform = `translate3d(0px, ${translateY.toFixed(1)}px, ${translateZ.toFixed(1)}px) rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+
+        if (idx === targetSpatialIndex && absDiff < 0.35) {
+          scene.classList.add('is-active-scene');
+        } else {
+          scene.classList.remove('is-active-scene');
+        }
+      });
+
+      requestAnimationFrame(runSpatialRenderLoop);
+    }
+
+    const PAGE_TITLES = {
+      accueil: 'Accueil',
+      projets: 'Mes Projets',
+      cv: 'Mon CV',
+      contact: 'Contact',
+    };
+
+    let isTransitioningPage = false;
+
+    function openPortfolioPage(pageKey) {
+      if (isTransitioningPage) return;
+      if (pageKey === currentActivePage) {
+        if (pageKey === 'accueil') {
+          jumpToSpatialScene(0);
+        }
+        return;
+      }
+
+      isTransitioningPage = true;
+      const curtain = document.getElementById('cinematic-page-curtain');
+      const heading = document.getElementById('curtain-heading');
+      if (heading) {
+        heading.textContent = PAGE_TITLES[pageKey] || 'Cloé Delage';
+      }
+
+      curtain.classList.remove('is-exiting');
+      curtain.classList.add('is-active');
+
+      setTimeout(() => {
+        currentActivePage = pageKey;
+
+        document.querySelectorAll('[data-nav-page]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.navPage === pageKey);
+        });
+
+        const accueilView = document.getElementById('view-accueil');
+        const orbitControls = document.getElementById('spatial-orbit-controls');
+
+        if (pageKey === 'accueil') {
+          accueilView.style.display = 'block';
+          if (orbitControls) orbitControls.style.display = 'block';
+        } else {
+          accueilView.style.display = 'none';
+          if (orbitControls) orbitControls.style.display = 'none';
+        }
+
+        ['projets', 'cv', 'contact'].forEach((subKey) => {
+          const el = document.getElementById(`view-${subKey}`);
+          if (!el) return;
+          if (subKey === pageKey) {
+            el.classList.add('is-open-page');
+            el.scrollTop = 0;
+          } else {
+            el.classList.remove('is-open-page');
+          }
+        });
+
+        curtain.classList.remove('is-active');
+        curtain.classList.add('is-exiting');
+
+        setTimeout(() => {
+          curtain.classList.remove('is-exiting');
+          isTransitioningPage = false;
+        }, 720);
+      }, 640);
+    }
+
+    let topDraggedZIndex = 30;
+
+    function bindAtelierDraggables() {
+      document.querySelectorAll('[data-draggable]').forEach((el) => {
+        if (el.dataset.dragBound === '1') return;
+        el.dataset.dragBound = '1';
+
+        if (!el.dataset.baseTransform) {
+          el.dataset.baseTransform = el.style.transform || '';
+        }
+
+        let offsetX = 0;
+        let offsetY = 0;
+        let startPointerX = 0;
+        let startPointerY = 0;
+        let hasMoved = false;
+
+        el.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button, a, input, textarea, object')) return;
+
+          el.setPointerCapture(e.pointerId);
+          topDraggedZIndex += 1;
+          el.style.zIndex = String(topDraggedZIndex);
+          el.classList.add('is-dragging');
+
+          startPointerX = e.clientX - offsetX;
+          startPointerY = e.clientY - offsetY;
+          hasMoved = false;
+        });
+
+        el.addEventListener('pointermove', (e) => {
+          if (!el.classList.contains('is-dragging')) return;
+
+          const nextX = e.clientX - startPointerX;
+          const nextY = e.clientY - startPointerY;
+
+          if (Math.abs(nextX - offsetX) > 3 || Math.abs(nextY - offsetY) > 3) {
+            hasMoved = true;
+          }
+
+          offsetX = nextX;
+          offsetY = nextY;
+
+          const base = el.dataset.baseTransform;
+          el.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0px) ${base}`;
+        });
+
+        const endDrag = (e) => {
+          if (!el.classList.contains('is-dragging')) return;
+          el.classList.remove('is-dragging');
+          if (el.hasPointerCapture(e.pointerId)) {
+            el.releasePointerCapture(e.pointerId);
+          }
+          if (hasMoved) {
+            el.dataset.justDragged = '1';
+            setTimeout(() => {
+              delete el.dataset.justDragged;
+            }, 120);
+          }
+        };
+
+        el.addEventListener('pointerup', endDrag);
+        el.addEventListener('pointercancel', endDrag);
+
+        el.resetPosition = () => {
+          offsetX = 0;
+          offsetY = 0;
+          el.style.zIndex = '';
+          el.style.transform = el.dataset.baseTransform || '';
+        };
+      });
+    }
+
+    function resetAtelierLayout() {
+      document.querySelectorAll('[data-draggable]').forEach((el) => {
+        if (typeof el.resetPosition === 'function') {
+          el.resetPosition();
+        }
+      });
+      topDraggedZIndex = 30;
+    }
+
+    function buildProjectCardMarkup(proj) {
+      return `
+        <article
+          data-draggable
+          onclick="if(!this.dataset.justDragged) openProjectModal('${proj.slug}')"
+          style="transform: rotate(${proj.rot});"
+          class="pc-draggable polaroid-print p-4 pb-5 flex flex-col justify-between relative"
+        >
+          <div>
+            <div class="relative w-full h-48 overflow-hidden rounded-xl mb-3.5 bg-[#F4EDE8] border border-[#050505]/20">
+              <img
+                src="${proj.image}"
+                alt="${proj.title}"
+                class="w-full h-full object-cover pointer-events-none"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/640x420/F4EDE8/050505?text=${encodeURIComponent(proj.title)}'"
+              />
+              <span
+                style="background-color: ${proj.accent};"
+                class="absolute top-2.5 left-2.5 px-3 py-0.5 rounded-full border border-[#050505] text-[18px] font-semibold text-[#050505]"
+              >
+                ${proj.category}
+              </span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-[#050505] leading-none">
+              ${proj.title}
+            </h3>
+            <p class="text-[18px] text-[#33302E] leading-relaxed mt-2">
+              ${proj.summary}
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#050505]/15 flex items-center justify-between gap-2">
+            <span class="text-[18px] text-[#33302E] font-medium">${proj.tools[0]}</span>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); openProjectModal('${proj.slug}')"
+              class="text-[18px] font-semibold text-[#D66B92] hover:underline cursor-pointer"
+            >
+              Découvrir
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSpatialFeaturedProjects() {
+      const container = document.getElementById('spatial-featured-projects');
+      if (!container) return;
+      container.innerHTML = CLOE_PROJECTS.filter((p) => p.featured)
+        .map(buildProjectCardMarkup)
+        .join('');
+      bindAtelierDraggables();
+    }
+
+    function renderProjectsCatalog(category = 'all') {
+      document.querySelectorAll('.filter-chip').forEach((chip) => {
+        const isSelected = chip.dataset.filterCat === category;
+        chip.className = isSelected
+          ? 'filter-chip px-4 py-2 rounded-full text-[18px] bg-[#050505] text-[#FFFFFF] border border-[#050505] font-medium cursor-pointer'
+          : 'filter-chip px-4 py-2 rounded-full text-[18px] bg-[#FFFFFF] text-[#050505] border border-[#050505] font-medium hover:bg-[#F5A919] cursor-pointer';
+      });
+
+      const grid = document.getElementById('catalog-projects-grid');
+      if (!grid) return;
+      const items = category === 'all' ? CLOE_PROJECTS : CLOE_PROJECTS.filter((p) => p.category === category);
+      grid.innerHTML = items.map(buildProjectCardMarkup).join('');
+      bindAtelierDraggables();
+    }
+
+    function openProjectModal(slug) {
+      const proj = CLOE_PROJECTS.find((p) => p.slug === slug);
+      if (!proj) return;
+
+      document.getElementById('modal-proj-cat').textContent = proj.category;
+      document.getElementById('modal-proj-title').textContent = proj.title;
+      const img = document.getElementById('modal-proj-img');
+      img.src = proj.image;
+      img.alt = proj.title;
+      document.getElementById('modal-proj-summary').textContent = proj.summary;
+      document.getElementById('modal-proj-details').textContent = proj.details;
+      document.getElementById('modal-proj-tools').innerHTML = proj.tools
+        .map((t) => `<span class="px-3.5 py-1 text-[18px] bg-[#C8C346] border border-[#050505] rounded-full font-medium text-[#050505]">${t}</span>`)
+        .join('');
+
+      const modal = document.getElementById('project-detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    const pencilCanvas = document.getElementById('bg-crayon-canvas');
+    const pencilCtx = pencilCanvas.getContext('2d');
+    let currentPencilHex = '#E983A8';
+    let previousCursorPos = null;
+
+    function resizeBackgroundCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const saved =
+        pencilCanvas.width > 0 && pencilCanvas.height > 0
+          ? pencilCtx.getImageData(0, 0, pencilCanvas.width, pencilCanvas.height)
+          : null;
+
+      pencilCanvas.width = Math.floor(window.innerWidth * dpr);
+      pencilCanvas.height = Math.floor(window.innerHeight * dpr);
+      pencilCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (saved) {
+        const tmp = document.createElement('canvas');
+        tmp.width = saved.width;
+        tmp.height = saved.height;
+        tmp.getContext('2d').putImageData(saved, 0, 0);
+        pencilCtx.drawImage(tmp, 0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    function setAtelierPencil(hex, btnEl) {
+      currentPencilHex = hex;
+      document.querySelectorAll('.pencil-swatch').forEach((sw) => {
+        sw.classList.remove('ring-2', 'ring-offset-2', 'ring-[#050505]', 'scale-110');
+      });
+      if (btnEl) {
+        btnEl.classList.add('ring-2', 'ring-offset-2', 'ring-[#050505]', 'scale-110');
+      }
+    }
+
+    function eraseAtelierPencil() {
+      pencilCtx.clearRect(0, 0, pencilCanvas.width, pencilCanvas.height);
+      previousCursorPos = null;
+    }
+
+    function drawTexturedPencilStroke(from, to) {
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 1 || dist > 170) return;
+
+      const steps = Math.max(1, Math.floor(dist / 2));
+      pencilCtx.save();
+      pencilCtx.fillStyle = currentPencilHex;
+
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = from.x + dx * t + (Math.random() - 0.5) * 2.8;
+        const y = from.y + dy * t + (Math.random() - 0.5) * 2.8;
+        pencilCtx.globalAlpha = 0.22 + Math.random() * 0.16;
+        pencilCtx.beginPath();
+        pencilCtx.arc(x, y, 2.4 + Math.random() * 1.4, 0, Math.PI * 2);
+        pencilCtx.fill();
+      }
+      pencilCtx.restore();
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      const pt = { x: e.clientX, y: e.clientY };
+      if (previousCursorPos) {
+        drawTexturedPencilStroke(previousCursorPos, pt);
+      }
+      previousCursorPos = pt;
+    });
+
+    window.addEventListener('mouseleave', () => {
+      previousCursorPos = null;
+    });
+
+    let activeAstroPath = Object.keys(ASTRO_PROJECT_FILES)[0];
+
+    function openAstroCodeModal() {
+      selectAstroFile(activeAstroPath);
+      const modal = document.getElementById('astro-code-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAstroCodeModal() {
+      const modal = document.getElementById('astro-code-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectAstroFile(filePath) {
+      activeAstroPath = filePath;
+      const tabsBar = document.getElementById('astro-file-tabs');
+      tabsBar.innerHTML = Object.keys(ASTRO_PROJECT_FILES)
+        .map(
+          (path) => `
+          <button
+            type="button"
+            onclick="selectAstroFile('${path}')"
+            class="px-3 py-1.5 rounded-lg font-mono text-[18px] border border-[#050505] cursor-pointer ${
+              path === activeAstroPath
+                ? 'bg-[#050505] text-[#FFFFFF]'
+                : 'bg-[#FFFFFF] text-[#050505] hover:bg-[#F5A919]'
+            }"
+          >
+            ${path}
+          </button>
+        `
+        )
+        .join('');
+
+      document.getElementById('astro-active-path').textContent = filePath;
+      document.getElementById('astro-active-code').textContent = ASTRO_PROJECT_FILES[filePath] || '';
+      document.getElementById('astro-copy-feedback').textContent = '';
+    }
+
+    function copySelectedAstroFile() {
+      const content = ASTRO_PROJECT_FILES[activeAstroPath] || '';
+      const area = document.createElement('textarea');
+      area.value = content;
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('astro-copy-feedback').textContent = `Fichier copié : ${activeAstroPath}`;
+      } catch (_) {
+        document.getElementById('astro-copy-feedback').textContent = 'Sélectionnez le code manuellement.';
+      }
+      document.body.removeChild(area);
+    }
+
+    function copyContactValue(value, toastText) {
+      const area = document.createElement('textarea');
+      area.value = value;
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copy-toast').textContent = toastText;
+      } catch (_) {
+        document.getElementById('copy-toast').textContent = value;
+      }
+      document.body.removeChild(area);
+    }
+
+    function handleAtelierContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('field-name').value.trim();
+      const email = document.getElementById('field-email').value.trim();
+      const msg = document.getElementById('field-msg').value.trim();
+      const feedback = document.getElementById('form-feedback');
+
+      if (!name || !email || !msg || !email.includes('@')) {
+        feedback.textContent = 'Merci de renseigner votre nom, un e-mail valide et votre message.';
+        feedback.style.color = '#D66B92';
+        return;
+      }
+
+      feedback.textContent = `Message envoyé à Cloé Delage (${name})`;
+      feedback.style.color = '#050505';
+      event.target.reset();
+    }
+
+    window.addEventListener('resize', resizeBackgroundCanvas);
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeBackgroundCanvas();
+      renderSpatialFeaturedProjects();
+      renderProjectsCatalog('all');
+      bindAtelierDraggables();
+      requestAnimationFrame(runSpatialRenderLoop);
+    });
+  </script>
+</Layout>

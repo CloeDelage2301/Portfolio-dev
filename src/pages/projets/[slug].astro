@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import projects from "../../database/projects.json";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.title} — Cloé Delage`}>
+  <article class="bg-[#FFFFFF] border-2 border-[#050505] rounded-2xl p-8 shadow-[6px_6px_0px_#050505]">
+    <span class="px-3.5 py-1 rounded-full bg-[#F5A919] border border-[#050505] font-semibold">
+      {project.category}
+    </span>
+    <h1 class="text-5xl font-black mt-3">{project.title}</h1>
+    <p class="mt-4 text-xl">{project.summary}</p>
+    <div class="mt-6 flex gap-2 flex-wrap">
+      {project.tools.map((tool) => (
+        <span class="px-3.5 py-1 rounded-full bg-[#C8C346] border border-[#050505] font-medium">
+          {tool}
+        </span>
+      ))}
+    </div>
+    <a href="/projets" class="inline-block mt-8 underline font-semibold">
+      ← Retour aux projets
+    </a>
+  </article>
+</Layout>
