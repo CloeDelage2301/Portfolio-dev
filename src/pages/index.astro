@@ -966,6 +966,8 @@ import Layout from "../layouts/Layout.astro";
           startPointerX = e.clientX - offsetX;
           startPointerY = e.clientY - offsetY;
           hasMoved = false;
+
+          document.body.style.userSelect = 'none';
         });
 
         el.addEventListener('pointermove', (e) => {
@@ -988,6 +990,7 @@ import Layout from "../layouts/Layout.astro";
         const endDrag = (e) => {
           if (!el.classList.contains('is-dragging')) return;
           el.classList.remove('is-dragging');
+          document.body.style.userSelect = '';
           if (el.hasPointerCapture(e.pointerId)) {
             el.releasePointerCapture(e.pointerId);
           }

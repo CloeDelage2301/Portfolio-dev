@@ -101,10 +101,7 @@
       width: 100%;
       max-width: 1440px;
       max-height: calc(100vh - 48px);
-      overflow-y: auto;
-      overflow-x: hidden;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(5, 5, 5, 0.25) transparent;
+      overflow: visible;
     }
 
     @media (max-width: 1023px) {
